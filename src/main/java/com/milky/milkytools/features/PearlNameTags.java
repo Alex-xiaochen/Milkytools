@@ -60,6 +60,14 @@ public final class PearlNameTags {
     }*/
     //?}
 
+    // 26.4 起 HudElement 拆成 update(DeltaTracker) 与 extractRenderState(GuiGraphicsExtractor)；
+    // 单参入口复用全局 DeltaTracker，其值与本帧 Hud.update 收到的是同一个对象。
+    //? if >=26.4 {
+    /*public static void onHudExtract(GuiGraphicsExtractor graphics) {
+        onHudExtract(graphics, CLIENT.getDeltaTracker());
+    }*/
+    //?}
+
     /** 两个版本共用的每帧流程：遍历珍珠 → 取投掷者 → 投影 → 画名字。 */
     private static void render(Painter painter, float partialTick, int guiWidth, int guiHeight) {
         // 本帧要用的世界与本地玩家各取一次，循环里不再读 CLIENT 的字段。

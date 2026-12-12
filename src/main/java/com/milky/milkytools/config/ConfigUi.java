@@ -42,6 +42,10 @@ public class ConfigUi extends GuiConfigsBase {
             ConfigUi.currentTab = tab;
             this.setActiveKeybindButton(null);
             this.initGui();
+            // malilib 0.31（26.4）起按钮回调改为 IButtonActionHandler#handleAction，需要返回是否已处理。
+            //? if >=26.4 {
+            /*return true;*/
+            //?}
         });
 
         return button.getWidth() + 2;

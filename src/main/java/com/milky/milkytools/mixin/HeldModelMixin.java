@@ -21,8 +21,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * 26.3 把第一人称手持渲染重做了：{@code ItemInHandRenderer} 更名为
  * {@code FirstPersonHandsAndItemsRenderer}，逐物品的 {@code renderItem} 变成私有的逐手方法
  * {@code submitArmWithItem}（每只手各调用一次，方法内部自带 pushPose/popPose）。
- * 注入它的 HEAD 与旧版注入 {@code renderItem} 的效果一致 —— 只影响对应的那只手。
- * 该方法没有 display context 参数，但只有第一人称渲染器会调用它，过滤条件因此可以省略。
+ * <p>
+ * 注意不能注入 {@code submitArmWithItem} 的 HEAD：那里在 pushPose 之前、也还没调用
+ * {@code applyItemArmTransform} 把手臂摆到镜头前，绕相机原点的等比缩放经过透视投影后
+ * 恰好互相抵消 —— 表现为“缩放没反应”，只有平移/旋转生效；而且 {@code isScoping}
+ * 时会直接 return，HEAD 处叠加的变换不会被 popPose 撤销，会泄漏到后续渲染。
+ * 因此改为在 {@code ItemStackRenderState.submit} 调用前注入：此时方法内部的 pushPose
+ * 已生效、原版的手部/使用动画变换也已叠加完毕，效果与旧版注入 {@code renderItem} 一致，
+ * 且每只手各有一个调用点，两手都会生效。该方法没有 display context 参数，
+ * 但只有第一人称渲染器会调用它，过滤条件因此可以省略。
  */
 //? if <26.3 {
 @Mixin(net.minecraft.client.renderer.ItemInHandRenderer.class)
@@ -53,7 +60,12 @@ public class HeldModelMixin {
                     + "FFLnet/minecraft/world/InteractionHand;FLnet/minecraft/world/item/ItemStack;F"
                     + "Lcom/mojang/blaze3d/vertex/PoseStack;"
                     + "Lnet/minecraft/client/renderer/SubmitNodeCollector;I)V",
-            at = @At("HEAD"), require = 1)
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/renderer/item/ItemStackRenderState;submit("
+                            + "Lcom/mojang/blaze3d/vertex/PoseStack;"
+                            + "Lnet/minecraft/client/renderer/SubmitNodeCollector;III)V"),
+            require = 1)
     private void milkytools$adjustHeldModel(
             net.minecraft.client.renderer.state.level.PlayerRenderState playerState,
             net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState handsState,

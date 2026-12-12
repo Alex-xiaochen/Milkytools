@@ -33,6 +33,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -167,7 +168,7 @@ public final class HighlightWaypoint {
             return component;
         }
 
-        List<Component> segments = component.toFlatList();
+        List<Component> segments = flatten(component);
         boolean found = false;
         for (Component segment : segments) {
             if (!findWaypoints(segment.getString()).isEmpty()) {
@@ -184,6 +185,22 @@ public final class HighlightWaypoint {
             appendWithWaypoints(rebuilt, segment.getString(), segment.getStyle());
         }
         return rebuilt;
+    }
+
+    /** 把组件树展开为带样式的叶子组件；26.4 移除了 {@code Component#toFlatList}。 */
+    private static List<Component> flatten(Component component) {
+        //? if >=26.4 {
+        /*List<Component> segments = new ArrayList<>();
+        component.visitUnbounded((style, text) -> {
+            if (!text.isEmpty()) {
+                segments.add(Component.literal(text).withStyle(style));
+            }
+            return Optional.empty();
+        }, Style.EMPTY);
+        return segments;*/
+        //?} else {
+        return component.toFlatList();
+        //?}
     }
 
     private static void appendWithWaypoints(MutableComponent root, String text, Style style) {

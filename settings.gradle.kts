@@ -25,8 +25,8 @@ stonecutter {
     centralScript = "build.gradle.kts"
 
     create(rootProject) {
-        // Staged rollout: 26.2 first, then 26.1.2 and 26.3, then 1.21.11.
-        versions("1.21.11", "26.1.2", "26.2", "26.3")
+        // Staged rollout: 26.2 first, then 26.1.2, 26.3 and 26.4, then 1.21.11.
+        versions("1.21.11", "26.1.2", "26.2", "26.3", "26.4")
         // The committed state of src/ is written for 26.2.
         //
         // IMPORTANT: the active version is compiled straight from src/ **without** being

@@ -76,6 +76,9 @@ public class MilkytoolsClient implements ClientModInitializer {
         fi.dy.masa.malilib.event.TickHandler.getInstance()
                 .registerClientTickHandler(minecraft -> com.milky.milkytools.features.ObsidianBoxes.onClientTick());
 
+        fi.dy.masa.malilib.event.TickHandler.getInstance()
+                .registerClientTickHandler(minecraft -> com.milky.milkytools.features.EndPortalFrameBoxes.onClientTick());
+
         // 高亮坐标点的客户端命令与维度切换检测。
         ClientCommandRegistrationCallback.EVENT.register(
                 (dispatcher, buildContext) -> HighlightWaypoint.registerCommand(dispatcher));

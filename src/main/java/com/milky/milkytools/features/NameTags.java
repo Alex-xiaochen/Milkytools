@@ -158,6 +158,14 @@ public final class NameTags {
     }*/
     //?}
 
+    // 26.4 起 HudElement 拆成 update(DeltaTracker) 与 extractRenderState(GuiGraphicsExtractor)；
+    // 单参入口复用全局 DeltaTracker，其值与本帧 Hud.update 收到的是同一个对象。
+    //? if >=26.4 {
+    /*public static void onHudExtract(GuiGraphicsExtractor graphics) {
+        onHudExtract(graphics, CLIENT.getDeltaTracker());
+    }*/
+    //?}
+
     /**
      * 把玩家头顶坐标投影到 GUI 坐标，成功时结果可由 {@link ScreenTagRenderer#screenX()} 读出。
      * 相机背后的点与 NDC 越界的点会被丢弃；调用前必须先 {@link ScreenTagRenderer#beginFrame()} 成功。

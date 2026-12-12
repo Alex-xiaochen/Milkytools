@@ -362,6 +362,45 @@ public class Configs implements IConfigHandler {
             "黑曜石描框 哭泣颜色", Color4f.fromColor(0xE066FF)
     );
 
+    public static final ConfigBooleanHotkeyed END_PORTAL_FRAME_BOXES_ENABLED = new ConfigBooleanHotkeyed(
+            "末地传送门框架描框",
+            false,
+            "",
+            "开启后，为附近的末地传送门框架绘制方框；已放入末影之眼的框架使用单独颜色，便于确认还缺哪几颗眼。\n纯客户端显示，可穿透方块查看（透视）。"
+    );
+
+    public static final ConfigBoolean END_PORTAL_FRAME_BOXES_FILL = new ConfigBoolean(
+            "门框描框 填充",
+            true,
+            "开启时方框内部会用半透明颜色涂色；关闭时只绘制方框的边框。"
+    );
+
+    public static final ConfigDouble END_PORTAL_FRAME_BOXES_FILL_ALPHA = new ConfigDouble(
+            "门框描框 填充透明度", 60.0, 0.0, 255.0, "方框内部填充颜色的不透明度（0 完全透明，255 完全不透明）。"
+    );
+
+    public static final ConfigBoolean END_PORTAL_FRAME_BOXES_XRAY = new ConfigBoolean(
+            "门框描框 透视",
+            true,
+            "开启后方框始终绘制在最上层，即使被方块或墙壁挡住也能看到（透视）。"
+    );
+
+    public static final ConfigDouble END_PORTAL_FRAME_BOXES_RANGE = new ConfigDouble(
+            "门框描框 范围", 64.0, 8.0, 256.0, "检测并绘制方框的最大距离（格），越远消耗越高。"
+    );
+
+    public static final ConfigDouble END_PORTAL_FRAME_BOXES_LINE_WIDTH = new ConfigDouble(
+            "门框描框 线宽", 2.0, 0.5, 8.0, "方框边框的线条宽度。"
+    );
+
+    public static final ConfigColor END_PORTAL_FRAME_BOXES_COLOR = new ConfigColor(
+            "门框描框 颜色", Color4f.fromColor(0xFFA64D)
+    );
+
+    public static final ConfigColor END_PORTAL_FRAME_BOXES_EYE_COLOR = new ConfigColor(
+            "门框描框 有眼颜色", Color4f.fromColor(0x3DFF88)
+    );
+
     public static final ConfigBooleanHotkeyed VIEW_ARROW_ENABLED = new ConfigBooleanHotkeyed(
             "视线箭头延长",
             false,
@@ -425,6 +464,7 @@ public class Configs implements IConfigHandler {
             SPAWNER_BOXES_ENABLED,
             AMETHYST_BOXES_ENABLED,
             OBSIDIAN_BOXES_ENABLED,
+            END_PORTAL_FRAME_BOXES_ENABLED,
             VIEW_ARROW_ENABLED,
             COORDINATE_BEACON_ENABLED,
             ITEM_BLACKLIST_ENABLED
@@ -498,6 +538,14 @@ public class Configs implements IConfigHandler {
             OBSIDIAN_BOXES_LINE_WIDTH,
             OBSIDIAN_BOXES_COLOR,
             OBSIDIAN_BOXES_CRYING_COLOR,
+            END_PORTAL_FRAME_BOXES_ENABLED,
+            END_PORTAL_FRAME_BOXES_FILL,
+            END_PORTAL_FRAME_BOXES_FILL_ALPHA,
+            END_PORTAL_FRAME_BOXES_XRAY,
+            END_PORTAL_FRAME_BOXES_RANGE,
+            END_PORTAL_FRAME_BOXES_LINE_WIDTH,
+            END_PORTAL_FRAME_BOXES_COLOR,
+            END_PORTAL_FRAME_BOXES_EYE_COLOR,
             VIEW_ARROW_ENABLED,
             VIEW_ARROW_LENGTH,
             COORDINATE_BEACON_ENABLED,

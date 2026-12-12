@@ -84,7 +84,7 @@ public final class CoordinateBeacon {
             return component;
         }
 
-        List<Component> segments = component.toFlatList();
+        List<Component> segments = flatten(component);
         boolean hasCoordinate = false;
         for (Component segment : segments) {
             if (findCoordinates(segment.getString()).length > 0) {
@@ -101,6 +101,22 @@ public final class CoordinateBeacon {
             appendWithCoordinates(rebuilt, segment.getString(), segment.getStyle());
         }
         return rebuilt;
+    }
+
+    /** 把组件树展开为带样式的叶子组件；26.4 移除了 {@code Component#toFlatList}。 */
+    private static List<Component> flatten(Component component) {
+        //? if >=26.4 {
+        /*List<Component> segments = new ArrayList<>();
+        component.visitUnbounded((style, text) -> {
+            if (!text.isEmpty()) {
+                segments.add(Component.literal(text).withStyle(style));
+            }
+            return Optional.empty();
+        }, Style.EMPTY);
+        return segments;*/
+        //?} else {
+        return component.toFlatList();
+        //?}
     }
 
     /** 由 ChatScreen 点击 mixin 调用：命中的是我们添加的坐标点击事件时记录标记并返回 true。 */
@@ -146,7 +162,12 @@ public final class CoordinateBeacon {
     /** 点击坐标登记成功后的音效反馈。 */
     private static void playClickSound() {
         if (CLIENT.getSoundManager() != null) {
+            // 26.4 移除了只收 pitch 的 forUI 重载，改为显式传入与旧版默认值相同的 0.25 音量。
+            //? if >=26.4 {
+            /*CLIENT.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING, 1.2F, 0.25F));*/
+            //?} else {
             CLIENT.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING, 1.2F));
+            //?}
         }
     }
 
