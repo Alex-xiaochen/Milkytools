@@ -59,6 +59,9 @@ public class ConfigUi extends GuiConfigsBase {
         if (ConfigUi.currentTab == ConfigGuiTab.PORTING) {
             return ConfigOptionWrapper.createFor(Configs.PORTED_CONFIGS);
         }
+        if (ConfigUi.currentTab == ConfigGuiTab.CARPET_HELPER) {
+            return ConfigOptionWrapper.createFor(Configs.CARPET_HELPER_CONFIGS);
+        }
 
         return ConfigOptionWrapper.createFor(Configs.ALL_CONFIGS);
     }
@@ -78,7 +81,8 @@ public class ConfigUi extends GuiConfigsBase {
     private enum ConfigGuiTab {
         HOTKEYS("工具热键"),
         ALL("全部工具"),
-        PORTING("移植");
+        PORTING("移植"),
+        CARPET_HELPER("Carpet辅助");
 
         private final String displayName;
 

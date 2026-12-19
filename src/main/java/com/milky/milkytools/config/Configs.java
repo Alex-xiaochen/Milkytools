@@ -144,6 +144,26 @@ public class Configs implements IConfigHandler {
             HIGHLIGHT_WAYPOINT_COLOR
     );
 
+    public static final ConfigBooleanHotkeyed MAIL_AUTO_COLLECT_ENABLED = new ConfigBooleanHotkeyed(
+            "自动取货",
+            false,
+            "",
+            "开启后，收到 Carpet Org Addition 的快递提示且背包至少有一个空位时，会自动发送取货命令接收快递。\n需要服务端安装 Carpet Org Addition（/mail 快递命令）；仅对客户端已发现的待取快递生效。"
+    );
+
+    public static final ConfigHotkey MAIL_MANUAL_COLLECT = new ConfigHotkey(
+            "手动自动取货",
+            "",
+            PRESS_ALLOWEXTRA,
+            "工具功能：按下快捷键后立即接收当前已发现的全部快递（不检查背包空位，容量由服务端校验）。\n需要服务端安装 Carpet Org Addition（/mail 快递命令）。"
+    );
+
+    /** 「Carpet辅助」标签页里展示的功能配置项。 */
+    public static final ImmutableList<IConfigBase> CARPET_HELPER_CONFIGS = ImmutableList.of(
+            MAIL_AUTO_COLLECT_ENABLED,
+            MAIL_MANUAL_COLLECT
+    );
+
     public static final ConfigBooleanHotkeyed TOTEM_PARTICLE_ENABLED = new ConfigBooleanHotkeyed(
             "图腾粒子自定义",
             false,
@@ -446,7 +466,8 @@ public class Configs implements IConfigHandler {
     // 按下时激活一次的热键列表。InputHandler 和 HotkeysCallback 都会使用这里。
     public static final ImmutableList<ConfigHotkey> KEY_LIST = ImmutableList.of(
             QUICK_FIREWORK,
-            COORDINATE_BEACON_CLEAR
+            COORDINATE_BEACON_CLEAR,
+            MAIL_MANUAL_COLLECT
     );
 
     // 各功能开关的快捷键列表。malilib 会在按下快捷键时自动切换对应的开关并给出提示。
@@ -467,7 +488,8 @@ public class Configs implements IConfigHandler {
             END_PORTAL_FRAME_BOXES_ENABLED,
             VIEW_ARROW_ENABLED,
             COORDINATE_BEACON_ENABLED,
-            ITEM_BLACKLIST_ENABLED
+            ITEM_BLACKLIST_ENABLED,
+            MAIL_AUTO_COLLECT_ENABLED
     );
 
     public static final ImmutableList<IConfigBase> ALL_CONFIGS = ImmutableList.of(
@@ -551,7 +573,9 @@ public class Configs implements IConfigHandler {
             COORDINATE_BEACON_ENABLED,
             COORDINATE_BEACON_COLOR,
             ITEM_BLACKLIST_ENABLED,
-            ITEM_BLACKLIST_ITEMS
+            ITEM_BLACKLIST_ITEMS,
+            MAIL_AUTO_COLLECT_ENABLED,
+            MAIL_MANUAL_COLLECT
     );
 
     // 用快捷键切换功能开关后立即写盘，避免重启后状态丢失。需在 load() 之后调用。

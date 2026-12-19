@@ -5,12 +5,14 @@ import com.milky.milkytools.config.Configs;
 import com.milky.milkytools.config.HotkeysCallback;
 import com.milky.milkytools.config.InputHandler;
 import com.milky.milkytools.features.HighlightWaypoint;
+import com.milky.milkytools.features.MailAutoCollect;
 import com.milky.milkytools.features.NameTags;
 import com.milky.milkytools.features.PearlNameTags;
 import fi.dy.masa.malilib.config.ConfigManager;
 import fi.dy.masa.malilib.event.InputEventHandler;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
@@ -91,5 +93,12 @@ public class MilkytoolsClient implements ClientModInitializer {
 
         fi.dy.masa.malilib.event.TickHandler.getInstance()
                 .registerClientTickHandler(minecraft -> com.milky.milkytools.features.ItemBlacklist.onClientTick());
+
+        // 监听系统聊天消息，收集 Carpet Org Addition 快递提示里的可点击取货命令。
+        ClientReceiveMessageEvents.GAME.register(
+                (message, overlay) -> MailAutoCollect.onIncomingMessage(message));
+
+        fi.dy.masa.malilib.event.TickHandler.getInstance()
+                .registerClientTickHandler(minecraft -> MailAutoCollect.onClientTick());
     }
 }
