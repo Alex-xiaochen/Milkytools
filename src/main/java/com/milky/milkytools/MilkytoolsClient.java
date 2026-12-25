@@ -8,6 +8,7 @@ import com.milky.milkytools.features.HighlightWaypoint;
 import com.milky.milkytools.features.MailAutoCollect;
 import com.milky.milkytools.features.NameTags;
 import com.milky.milkytools.features.PearlNameTags;
+import com.milky.milkytools.network.ProjectionPickNetwork;
 import fi.dy.masa.malilib.config.ConfigManager;
 import fi.dy.masa.malilib.event.InputEventHandler;
 import net.fabricmc.api.ClientModInitializer;
@@ -38,6 +39,8 @@ public class MilkytoolsClient implements ClientModInitializer {
         InputEventHandler.getInputManager().registerKeyboardInputHandler(InputHandler.getInstance());
 
         HotkeysCallback.init();
+
+        ProjectionPickNetwork.register();
 
         // 26.1.2 起 HudElement 的回调是 extractRenderState(GuiGraphicsExtractor, DeltaTracker)，
         // 1.21.11 上是 render(GuiGraphics, DeltaTracker)，因此入口方法按版本二选一。

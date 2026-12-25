@@ -1,6 +1,7 @@
 package com.milky.milkytools.mixin.masa;
 
 import com.milky.milkytools.features.QuickShulkerSupport;
+import com.milky.milkytools.features.ProjectionPickSupport;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
@@ -20,5 +21,6 @@ public class MixinLitematicaInventoryUtils {
     @Inject(method = "schematicWorldPickBlock", at = @At("TAIL"), require = 0)
     private static void milkytools$schematicWorldPickBlock(ItemStack stack, BlockPos pos, Level schematicWorld, Minecraft mc, CallbackInfo ci) {
         QuickShulkerSupport.onLitematicaPickBlock(stack);
+        ProjectionPickSupport.onLitematicaPickBlock(stack);
     }
 }

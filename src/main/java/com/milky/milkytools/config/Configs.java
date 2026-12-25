@@ -1,6 +1,8 @@
 package com.milky.milkytools.config;
 
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.ImmutableSet;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import fi.dy.masa.malilib.config.ConfigUtils;
@@ -138,10 +140,8 @@ public class Configs implements IConfigHandler {
             "高亮坐标点 颜色", Color4f.fromColor(0xFF0000)
     );
 
-    /** 「移植」标签页里展示的移植功能配置项。 */
-    public static final ImmutableList<IConfigBase> PORTED_CONFIGS = ImmutableList.of(
-            HIGHLIGHT_WAYPOINT_ENABLED,
-            HIGHLIGHT_WAYPOINT_COLOR
+    public static final ImmutableList<ConfigBooleanHotkeyed> PORTED_CONFIGS = ImmutableList.of(
+            HIGHLIGHT_WAYPOINT_ENABLED
     );
 
     public static final ConfigBooleanHotkeyed MAIL_AUTO_COLLECT_ENABLED = new ConfigBooleanHotkeyed(
@@ -158,10 +158,16 @@ public class Configs implements IConfigHandler {
             "工具功能：按下快捷键后立即接收当前已发现的全部快递（不检查背包空位，容量由服务端校验）。\n需要服务端安装 Carpet Org Addition（/mail 快递命令）。"
     );
 
-    /** 「Carpet辅助」标签页里展示的功能配置项。 */
-    public static final ImmutableList<IConfigBase> CARPET_HELPER_CONFIGS = ImmutableList.of(
+    public static final ConfigBooleanHotkeyed PROJECTION_PICK_FROM_STORAGE = new ConfigBooleanHotkeyed(
+            "投影中键取货",
+            false,
+            "",
+            "开启后，生存模式下用中键点击 Litematica 投影中的方块时，如果背包内没有对应物品，会请求服务端的 Carpet-HYW-Addition 通过假人邮寄取货把该物品寄给你。\n需要服务端安装 Carpet-HYW-Addition 并开启“假人邮寄取货”规则；需要客户端安装 Litematica。默认关闭。"
+    );
+
+    public static final ImmutableList<ConfigBooleanHotkeyed> CARPET_HELPER_CONFIGS = ImmutableList.of(
             MAIL_AUTO_COLLECT_ENABLED,
-            MAIL_MANUAL_COLLECT
+            PROJECTION_PICK_FROM_STORAGE
     );
 
     public static final ConfigBooleanHotkeyed TOTEM_PARTICLE_ENABLED = new ConfigBooleanHotkeyed(
@@ -470,113 +476,62 @@ public class Configs implements IConfigHandler {
             MAIL_MANUAL_COLLECT
     );
 
-    // 各功能开关的快捷键列表。malilib 会在按下快捷键时自动切换对应的开关并给出提示。
-    public static final ImmutableList<ConfigBooleanHotkeyed> TOGGLE_LIST = ImmutableList.of(
-            QUICK_SHULKER,
-            PEARL_TRAJECTORY,
-            ARROW_TRAJECTORY,
-            HELD_MODEL_ENABLED,
-            MOTION_CAMERA_ENABLED,
-            PORTAL_EFFECT_DISABLED,
-            HIGHLIGHT_WAYPOINT_ENABLED,
-            TOTEM_PARTICLE_ENABLED,
-            NAMETAGS_ENABLED,
-            PEARL_NAMETAGS_ENABLED,
-            SPAWNER_BOXES_ENABLED,
-            AMETHYST_BOXES_ENABLED,
-            OBSIDIAN_BOXES_ENABLED,
-            END_PORTAL_FRAME_BOXES_ENABLED,
-            VIEW_ARROW_ENABLED,
-            COORDINATE_BEACON_ENABLED,
-            ITEM_BLACKLIST_ENABLED,
-            MAIL_AUTO_COLLECT_ENABLED
-    );
+    // 一级开关与二级参数共用一份有序定义。两个轨迹开关共用同一个颜色配置。
+    static final ImmutableMap<ConfigBooleanHotkeyed, ImmutableList<IConfigBase>> FEATURES =
+            ImmutableMap.<ConfigBooleanHotkeyed, ImmutableList<IConfigBase>>builder()
+            .put(QUICK_SHULKER, ImmutableList.of())
+            .put(PEARL_TRAJECTORY, ImmutableList.of(PEARL_TRAJECTORY_COLOR))
+            .put(ARROW_TRAJECTORY, ImmutableList.of(PEARL_TRAJECTORY_COLOR))
+            .put(HELD_MODEL_ENABLED, ImmutableList.of(
+                    HELD_MODEL_POS_X, HELD_MODEL_POS_Y, HELD_MODEL_POS_Z, HELD_MODEL_SCALE, HELD_MODEL_ROT_X,
+                    HELD_MODEL_ROT_Y, HELD_MODEL_ROT_Z, HELD_MODEL_SWING_SPEED))
+            .put(MOTION_CAMERA_ENABLED, ImmutableList.of(
+                    MOTION_CAMERA_NO_FIRST_PERSON, MOTION_CAMERA_FIRST_PERSON_SPEED, MOTION_CAMERA_SPEED))
+            .put(PORTAL_EFFECT_DISABLED, ImmutableList.of())
+            .put(HIGHLIGHT_WAYPOINT_ENABLED, ImmutableList.of(HIGHLIGHT_WAYPOINT_COLOR))
+            .put(TOTEM_PARTICLE_ENABLED, ImmutableList.of(
+                    TOTEM_PARTICLE_VELOCITY_XZ, TOTEM_PARTICLE_VELOCITY_Y, TOTEM_PARTICLE_COLOR,
+                    TOTEM_PARTICLE_COLOR2))
+            .put(NAMETAGS_ENABLED, ImmutableList.of(
+                    NAMETAGS_PING, NAMETAGS_HEALTH, NAMETAGS_DISTANCE, NAMETAGS_POPS, NAMETAGS_ARMOR,
+                    NAMETAGS_HANDS, NAMETAGS_ONLY_VISIBLE, NAMETAGS_SELF, NAMETAGS_RANGE, NAMETAGS_MAX_SCALE,
+                    NAMETAGS_MIN_SCALE))
+            .put(PEARL_NAMETAGS_ENABLED, ImmutableList.of(
+                    PEARL_NAMETAGS_RANGE, PEARL_NAMETAGS_SCALE, PEARL_NAMETAGS_SELF,
+                    PEARL_NAMETAGS_ONLY_VISIBLE))
+            .put(SPAWNER_BOXES_ENABLED, ImmutableList.of(
+                    SPAWNER_BOXES_FILL, SPAWNER_BOXES_FILL_ALPHA, SPAWNER_BOXES_XRAY, SPAWNER_BOXES_RANGE,
+                    SPAWNER_BOXES_LINE_WIDTH, SPAWNER_BOXES_TRIAL_SPAWNER_COLOR, SPAWNER_BOXES_VAULT_COLOR,
+                    SPAWNER_BOXES_OMINOUS_COLOR))
+            .put(AMETHYST_BOXES_ENABLED, ImmutableList.of(
+                    AMETHYST_BOXES_FILL, AMETHYST_BOXES_FILL_ALPHA, AMETHYST_BOXES_XRAY, AMETHYST_BOXES_RANGE,
+                    AMETHYST_BOXES_LINE_WIDTH, AMETHYST_BOXES_COLOR))
+            .put(OBSIDIAN_BOXES_ENABLED, ImmutableList.of(
+                    OBSIDIAN_BOXES_FILL, OBSIDIAN_BOXES_FILL_ALPHA, OBSIDIAN_BOXES_XRAY, OBSIDIAN_BOXES_RANGE,
+                    OBSIDIAN_BOXES_LINE_WIDTH, OBSIDIAN_BOXES_COLOR, OBSIDIAN_BOXES_CRYING_COLOR))
+            .put(END_PORTAL_FRAME_BOXES_ENABLED, ImmutableList.of(
+                    END_PORTAL_FRAME_BOXES_FILL, END_PORTAL_FRAME_BOXES_FILL_ALPHA,
+                    END_PORTAL_FRAME_BOXES_XRAY, END_PORTAL_FRAME_BOXES_RANGE,
+                    END_PORTAL_FRAME_BOXES_LINE_WIDTH, END_PORTAL_FRAME_BOXES_COLOR,
+                    END_PORTAL_FRAME_BOXES_EYE_COLOR))
+            .put(VIEW_ARROW_ENABLED, ImmutableList.of(VIEW_ARROW_LENGTH))
+            .put(COORDINATE_BEACON_ENABLED, ImmutableList.of(COORDINATE_BEACON_COLOR, COORDINATE_BEACON_CLEAR))
+            .put(ITEM_BLACKLIST_ENABLED, ImmutableList.of(ITEM_BLACKLIST_ITEMS))
+            .put(MAIL_AUTO_COLLECT_ENABLED, ImmutableList.of(MAIL_MANUAL_COLLECT))
+            .put(PROJECTION_PICK_FROM_STORAGE, ImmutableList.of())
+            .build();
 
-    public static final ImmutableList<IConfigBase> ALL_CONFIGS = ImmutableList.of(
-            QUICK_FIREWORK,
-            QUICK_SHULKER,
-            PEARL_TRAJECTORY,
-            ARROW_TRAJECTORY,
-            PEARL_TRAJECTORY_COLOR,
-            HELD_MODEL_ENABLED,
-            HELD_MODEL_POS_X,
-            HELD_MODEL_POS_Y,
-            HELD_MODEL_POS_Z,
-            HELD_MODEL_SCALE,
-            HELD_MODEL_ROT_X,
-            HELD_MODEL_ROT_Y,
-            HELD_MODEL_ROT_Z,
-            HELD_MODEL_SWING_SPEED,
-            MOTION_CAMERA_ENABLED,
-            MOTION_CAMERA_NO_FIRST_PERSON,
-            MOTION_CAMERA_FIRST_PERSON_SPEED,
-            MOTION_CAMERA_SPEED,
-            PORTAL_EFFECT_DISABLED,
-            HIGHLIGHT_WAYPOINT_ENABLED,
-            HIGHLIGHT_WAYPOINT_COLOR,
-            TOTEM_PARTICLE_ENABLED,
-            TOTEM_PARTICLE_VELOCITY_XZ,
-            TOTEM_PARTICLE_VELOCITY_Y,
-            TOTEM_PARTICLE_COLOR,
-            TOTEM_PARTICLE_COLOR2,
-            NAMETAGS_ENABLED,
-            NAMETAGS_PING,
-            NAMETAGS_HEALTH,
-            NAMETAGS_DISTANCE,
-            NAMETAGS_POPS,
-            NAMETAGS_ARMOR,
-            NAMETAGS_HANDS,
-            NAMETAGS_ONLY_VISIBLE,
-            NAMETAGS_SELF,
-            NAMETAGS_RANGE,
-            NAMETAGS_MAX_SCALE,
-            NAMETAGS_MIN_SCALE,
-            PEARL_NAMETAGS_ENABLED,
-            PEARL_NAMETAGS_RANGE,
-            PEARL_NAMETAGS_SCALE,
-            PEARL_NAMETAGS_SELF,
-            PEARL_NAMETAGS_ONLY_VISIBLE,
-            SPAWNER_BOXES_ENABLED,
-            SPAWNER_BOXES_FILL,
-            SPAWNER_BOXES_FILL_ALPHA,
-            SPAWNER_BOXES_XRAY,
-            SPAWNER_BOXES_RANGE,
-            SPAWNER_BOXES_LINE_WIDTH,
-            SPAWNER_BOXES_TRIAL_SPAWNER_COLOR,
-            SPAWNER_BOXES_VAULT_COLOR,
-            SPAWNER_BOXES_OMINOUS_COLOR,
-            AMETHYST_BOXES_ENABLED,
-            AMETHYST_BOXES_FILL,
-            AMETHYST_BOXES_FILL_ALPHA,
-            AMETHYST_BOXES_XRAY,
-            AMETHYST_BOXES_RANGE,
-            AMETHYST_BOXES_LINE_WIDTH,
-            AMETHYST_BOXES_COLOR,
-            OBSIDIAN_BOXES_ENABLED,
-            OBSIDIAN_BOXES_FILL,
-            OBSIDIAN_BOXES_FILL_ALPHA,
-            OBSIDIAN_BOXES_XRAY,
-            OBSIDIAN_BOXES_RANGE,
-            OBSIDIAN_BOXES_LINE_WIDTH,
-            OBSIDIAN_BOXES_COLOR,
-            OBSIDIAN_BOXES_CRYING_COLOR,
-            END_PORTAL_FRAME_BOXES_ENABLED,
-            END_PORTAL_FRAME_BOXES_FILL,
-            END_PORTAL_FRAME_BOXES_FILL_ALPHA,
-            END_PORTAL_FRAME_BOXES_XRAY,
-            END_PORTAL_FRAME_BOXES_RANGE,
-            END_PORTAL_FRAME_BOXES_LINE_WIDTH,
-            END_PORTAL_FRAME_BOXES_COLOR,
-            END_PORTAL_FRAME_BOXES_EYE_COLOR,
-            VIEW_ARROW_ENABLED,
-            VIEW_ARROW_LENGTH,
-            COORDINATE_BEACON_ENABLED,
-            COORDINATE_BEACON_COLOR,
-            ITEM_BLACKLIST_ENABLED,
-            ITEM_BLACKLIST_ITEMS,
-            MAIL_AUTO_COLLECT_ENABLED,
-            MAIL_MANUAL_COLLECT
-    );
+    public static final ImmutableList<ConfigBooleanHotkeyed> TOGGLE_LIST = FEATURES.keySet().asList();
+    public static final ImmutableList<IConfigBase> ALL_CONFIGS = collectConfigs();
+
+    private static ImmutableList<IConfigBase> collectConfigs() {
+        // 配置文件仍按原名称平铺，公共参数只读写一次。
+        ImmutableSet.Builder<IConfigBase> configs = ImmutableSet.builder();
+        configs.add(QUICK_FIREWORK);
+        FEATURES.forEach((toggle, parameters) -> configs.add(toggle).addAll(parameters));
+        configs.addAll(KEY_LIST);
+        return configs.build().asList();
+    }
 
     // 用快捷键切换功能开关后立即写盘，避免重启后状态丢失。需在 load() 之后调用。
     public void initValueChangeCallbacks() {

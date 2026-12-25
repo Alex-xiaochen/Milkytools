@@ -21,6 +21,7 @@ val requiredJava: Int = when {
 // Task.property(...) instead of the project's, since Task also declares that method.
 val modVersion: String = "${property("mod_version")}+$minecraftVersion"
 val loaderVersion: String = property("loader_version") as String
+val loaderMinVersion: String = property("loader_min_version") as String
 val minecraftDependency: String = property("minecraft_dependency") as String
 
 version = modVersion
@@ -90,6 +91,7 @@ tasks.processResources {
     inputs.property("java", requiredJava)
     inputs.property("minecraft", minecraftVersion)
     inputs.property("minecraft_dependency", minecraftDependency)
+    inputs.property("loader_min", loaderMinVersion)
 
     // Plain JSON cannot hold Stonecutter comments, so these two files use ${}
     // placeholders filled in at build time instead.
@@ -101,6 +103,7 @@ tasks.processResources {
                 "minecraft" to minecraftVersion,
                 "minecraft_dependency" to minecraftDependency,
                 "loader" to loaderVersion,
+                "loader_min" to loaderMinVersion,
             )
         )
     }

@@ -23,7 +23,7 @@
     "milkytools.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=${loader}",
+    "fabricloader": ">=${loader_min}",
     "minecraft": "${minecraft_dependency}",
     "java": ">=${java}",
     "fabric-api": "*",

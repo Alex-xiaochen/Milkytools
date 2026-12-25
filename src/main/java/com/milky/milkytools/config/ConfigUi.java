@@ -4,13 +4,14 @@ import com.milky.milkytools.MilkytoolsClient;
 import fi.dy.masa.malilib.gui.GuiConfigsBase;
 import fi.dy.masa.malilib.gui.GuiConfigsBase.ConfigOptionWrapper;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
+import fi.dy.masa.malilib.gui.widgets.WidgetListConfigOptions;
 import fi.dy.masa.malilib.registry.Registry;
 import fi.dy.masa.malilib.util.data.ModInfo;
 
 import java.util.List;
 
 public class ConfigUi extends GuiConfigsBase {
-    private static ConfigGuiTab currentTab = ConfigGuiTab.HOTKEYS;
+    private static ConfigGuiTab currentTab = ConfigGuiTab.ALL;
 
     public ConfigUi() {
         super(10, 50, MilkytoolsClient.MOD_ID, null, MilkytoolsClient.MOD_NAME, MilkytoolsClient.MOD_NAME);
@@ -25,7 +26,6 @@ public class ConfigUi extends GuiConfigsBase {
     @Override
     public void initGui() {
         super.initGui();
-        this.clearOptions();
 
         int x = 10;
         int y = 26;
@@ -40,7 +40,7 @@ public class ConfigUi extends GuiConfigsBase {
         button.setEnabled(ConfigUi.currentTab != tab);
         this.addButton(button, (buttonBase, mouseButton) -> {
             ConfigUi.currentTab = tab;
-            this.setActiveKeybindButton(null);
+            this.getListWidget().resetScrollbarPosition();
             this.initGui();
             // malilib 0.31（26.4）起按钮回调改为 IButtonActionHandler#handleAction，需要返回是否已处理。
             //? if >=26.4 {
@@ -52,18 +52,18 @@ public class ConfigUi extends GuiConfigsBase {
     }
 
     @Override
-    public List<ConfigOptionWrapper> getConfigs() {
-        if (ConfigUi.currentTab == ConfigGuiTab.HOTKEYS) {
-            return ConfigOptionWrapper.createFor(Configs.KEY_LIST);
-        }
-        if (ConfigUi.currentTab == ConfigGuiTab.PORTING) {
-            return ConfigOptionWrapper.createFor(Configs.PORTED_CONFIGS);
-        }
-        if (ConfigUi.currentTab == ConfigGuiTab.CARPET_HELPER) {
-            return ConfigOptionWrapper.createFor(Configs.CARPET_HELPER_CONFIGS);
-        }
+    protected WidgetListConfigOptions createListWidget(int x, int y) {
+        return new FeatureList(x, y, getBrowserWidth(), getBrowserHeight(), getConfigWidth(), this);
+    }
 
-        return ConfigOptionWrapper.createFor(Configs.ALL_CONFIGS);
+    @Override
+    public List<ConfigOptionWrapper> getConfigs() {
+        return switch (currentTab) {
+            case ALL -> ConfigOptionWrapper.createFor(Configs.TOGGLE_LIST);
+            case HOTKEYS -> ConfigOptionWrapper.createFor(Configs.KEY_LIST);
+            case PORTING -> ConfigOptionWrapper.createFor(Configs.PORTED_CONFIGS);
+            case CARPET_HELPER -> ConfigOptionWrapper.createFor(Configs.CARPET_HELPER_CONFIGS);
+        };
     }
 
     @Override
@@ -79,8 +79,8 @@ public class ConfigUi extends GuiConfigsBase {
     }
 
     private enum ConfigGuiTab {
-        HOTKEYS("工具热键"),
         ALL("全部工具"),
+        HOTKEYS("工具热键"),
         PORTING("移植"),
         CARPET_HELPER("Carpet辅助");
 
